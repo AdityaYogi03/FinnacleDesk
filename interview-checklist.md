@@ -37,7 +37,9 @@ For each question, write two or three sentences in your own words, with one real
 
 1. so basically i have completed module 1 which gemini api integration...i implemented retry logic with where with three attempts increase waiting time before showing any errors to the user or crashing for the security the api is stored in .env file and we have specified it in the git ignore so it wont be pushed they are read at runtime and not hardcoded...i followed the guid work flow requirnments , execution ... every response includes real tokens and duration metrix for gemini which are into the lang smit... odule 1 handles failures and tracks accurately.
 
-2.
+2. In Module 2 I built RAG so that the answers are based on the company handbook and not just Gemini's own knowledge. I implemented `split_into_rules()` to divide the handbook into 12 passages and `search()` to find the TOP_K=5 closest rules using embeddings and cosine similarity. I also made `found_rule_ids()` to check the citations. It only allows rule IDs that are actually present in the search results, so fake IDs like FIN-099 wont be shown as sources. When I tested the question about FIN-099, no citation was returned, which showed that the filter was working. The test `test_a_made_up_rule_is_never_shown_as_a_source()` also verifies this. Each citation includes the rule ID, title, text and similarity score, for example 0.71 for FIN-001 in the meals question. This makes it easier for the finance team to verify the answers from the actual handbook.
+
+3.
 3.
 4.
 5.

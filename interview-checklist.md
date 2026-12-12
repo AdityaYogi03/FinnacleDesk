@@ -35,7 +35,8 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. so basically i have completed module 1 which gemini api integration...i implemented retry logic with where with three attempts increase waiting time before showing any errors to the user or crashing for the security the api is stored in .env file and we have specified it in the git ignore so it wont be pushed they are read at runtime and not hardcoded...i followed the guid work flow requirnments , execution ... every response includes real tokens and duration metrix for gemini which are into the lang smit... odule 1 handles failures and tracks accurately.
+
 2.
 3.
 4.

@@ -41,7 +41,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3-A. in this i made claim my expense using decorator @mcp...here the zero input patter is how production ai system safely andles private data... the model decies when to call the tool but the system decides whose data to access.. we ave not yet addded agent that decides when to call the tools right now the tools just exist..it returns only the askers claims.
 
-3.
+3-B. in module 3b, i worked on making the ai more secure and also allowing it to use tools on its own. basically, i added a guard that checks if someone is trying to access another employee's claims, and if they do, it refuses the request before even calling gemini. i also built an agent using langgraph, where gemini can decide which tool to use, get the result and then give an answer based on it. one important thing i added was a limit of 4 ai calls so it doesnt keep running endlessly and waste money. i also made sure the token usage from all the calls gets added together. i tested everything and all 12 tests passed, including the security checks.
+
 4.
 5.
 6.

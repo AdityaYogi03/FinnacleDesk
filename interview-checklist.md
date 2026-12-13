@@ -39,7 +39,8 @@ For each question, write two or three sentences in your own words, with one real
 
 2. In Module 2, I worked on RAG, which basically means that instead of Gemini answering everything from its own knowledge, it first searches the company handbook and uses that information to give answers. For this, I divided the handbook into 12 passages using `split_into_rules()`. Then `search()` finds the 5 most relevant rules using embeddings and cosine similarity. Now, one important thing is that Gemini can sometimes mention a rule that doesn't actually exist. So I used `found_rule_ids()` to make sure that only the rule IDs returned by the search are shown as citations. For example, if Gemini mentions FIN-099 but it was not found in the handbook search, it won't be shown as a source. I tested this using `test_a_made_up_rule_is_never_shown_as_a_source()`. The citations also show the rule ID, title, actual text and similarity score, so the finance team can check where the answer is coming from instead of blindly trusting Gemini.
 
-3.
+3-A. in this i made claim my expense using decorator @mcp...here the zero input patter is how production ai system safely andles private data... the model decies when to call the tool but the system decides whose data to access.. we ave not yet addded agent that decides when to call the tools right now the tools just exist..it returns only the askers claims.
+
 3.
 4.
 5.

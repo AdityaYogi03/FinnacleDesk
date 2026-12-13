@@ -43,7 +43,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3-B. in module 3b, i worked on making the ai more secure and also allowing it to use tools on its own. basically, i added a guard that checks if someone is trying to access another employee's claims, and if they do, it refuses the request before even calling gemini. i also built an agent using langgraph, where gemini can decide which tool to use, get the result and then give an answer based on it. one important thing i added was a limit of 4 ai calls so it doesnt keep running endlessly and waste money. i also made sure the token usage from all the calls gets added together. i tested everything and all 12 tests passed, including the security checks.
 
-4.
+4. in module 4, i worked on the claim decision logic. basically, i implemented three rules using python: checking the meal limit based on the employee's grade, making sure the claim is within 30 days, and detecting duplicate claims. i also made sure that if anything is unclear or exceeds the allowed limit, it goes for manager review instead of getting automatically approved. the main idea was to keep the financial decisions in code and not let gemini decide whether a claim should be approved.
+
 5.
 6.
 7.

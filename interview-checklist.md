@@ -1,10 +1,10 @@
-# Your interview checklist
+**Your interview checklist**
 
 Eight questions an interviewer is likely to ask about a project like this. At the end of each module, fill in the rows that module covers, **from your own build**: the file that does it, what you saw in a done check, and one number from the steps under a reply or from LangSmith. By the end of Module 6, this page is your script.
 
 Page 01 copies this file into your `FinnacleDesk` project; fill it in there. Git saves it with your work, and the starters never overwrite it.
 
-Some answers come from what **you** built, and some from the full FinnacleDesk your facilitator shows. Say which is which: "I built the claims tool; the full version adds an allow-list of tools" is a strong, honest answer.
+Some answers come from what **you** built, and some come from the full FinnacleDesk your facilitator shows. Say which is which: "I built the claims tool; the full version adds an allow-list of tools" is a strong, honest answer.
 
 | # | The question | Modules that give you the answer | What to point to |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 | 7 | What does one answer cost, and how slow is it? | 1 to 4, 6 | The tokens and seconds under a reply; the cost in LangSmith; why Module 3b needs two or three AI calls; the cost and latency lines in your eval report |
 | 8 | What did you build, and how did you work? | All | Your Git tags; the piece you built in each module and what was given; Kiro's notes in `guide-history`; one Kiro recommendation you rejected, and why |
 
-## The data structures and algorithms in your build (question 6)
+**## The data structures and algorithms in your build (question 6)**
 
 | Module | Where | What it is | Why it matters |
 |---|---|---|---|
@@ -31,21 +31,32 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 | 5 | The claim's life | A state machine: waiting, then approved or rejected | No claim can skip a step or go back |
 | 5 | Exactly once | One conditional update, with a signature (a hash) on the link | The first click wins; a changed link is refused |
 
-## Your notes
+**## Your notes**
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. so basically i have completed module 1 which gemini api integration...i implemented retry logic with where with three attempts increase waiting time before showing any errors to the user or crashing for the security the api is stored in .env file and we have specified it in the git ignore so it wont be pushed they are read at runtime and not hardcoded...i followed the guid work flow requirnments , execution ... every response includes real tokens and duration metrix for gemini which are into the lang smit... odule 1 handles failures and tracks accurately.
+1. **Module 1:** so basically, `main.py` serves the chat ui and `handler.py` handles the requests and errors. `gemini_client.py` keeps the gemini call separate and also handles LangSmith tracing. i implemented `call_gemini()` and verified it with all 6 unit tests in `test_module1.py`.  
+   **Module 3b:** i also built a langgraph agent with a model step and a tool step. it can use mcp tools to answer handbook and claims questions, and it stops after 4 ai calls so it doesn't keep looping.
 
-2. In Module 2, I worked on RAG, which basically means that instead of Gemini answering everything from its own knowledge, it first searches the company handbook and uses that information to give answers. For this, I divided the handbook into 12 passages using `split_into_rules()`. Then `search()` finds the 5 most relevant rules using embeddings and cosine similarity. Now, one important thing is that Gemini can sometimes mention a rule that doesn't actually exist. So I used `found_rule_ids()` to make sure that only the rule IDs returned by the search are shown as citations. For example, if Gemini mentions FIN-099 but it was not found in the handbook search, it won't be shown as a source. I tested this using `test_a_made_up_rule_is_never_shown_as_a_source()`. The citations also show the rule ID, title, actual text and similarity score, so the finance team can check where the answer is coming from instead of blindly trusting Gemini.
+2. **Module 2:** i split the handbook into 12 rules and search for the top 5 matching rules before gemini answers. then `found_rule_ids()` checks that only rule ids returned by the search are used as citations, so a made-up rule like FIN-099 is never shown. in my meal limit test, it cited FIN-001 with a score of 0.71.  
+   **Module 6:** the eval suite runs 14 cases in replay mode, and all 14 passed. there were 0 hallucinations in the 5 answer-check cases, including the normal receipt approved by AUTO-001 and the hidden-instruction receipt sent for manager review.
 
-3-A. in this i made claim my expense using decorator @mcp...here the zero input patter is how production ai system safely andles private data... the model decies when to call the tool but the system decides whose data to access.. we ave not yet addded agent that decides when to call the tools right now the tools just exist..it returns only the askers claims.
+3. **Module 3a:** the system only returns the authenticated employee's own claims. the employee id comes from system metadata, not the user's message, so the model can't choose whose data to access.  
+   **Module 3b:** before any ai call, a guard checks if the message contains another employee's id, like E012, and refuses it. the agent also has a 4-call limit so it can't run endlessly.  
+   **Module 4:** i implemented `decide_claim()` in `claim_rules.py` using plain python. gemini doesn't decide whether a claim is approved. it checks the meal limit, 30-day deadline and duplicates, and anything unclear goes to manager review instead of automatic approval.  
+   **Module 5:** the agent can't approve claims that need human review. a manager has to approve or reject them using a signed link, which helps prevent anyone from faking or changing the link.
 
-3-B. in module 3b, i worked on making the ai more secure and also allowing it to use tools on its own. basically, i added a guard that checks if someone is trying to access another employee's claims, and if they do, it refuses the request before even calling gemini. i also built an agent using langgraph, where gemini can decide which tool to use, get the result and then give an answer based on it. one important thing i added was a limit of 4 ai calls so it doesnt keep running endlessly and waste money. i also made sure the token usage from all the calls gets added together. i tested everything and all 12 tests passed, including the security checks.
+4. **Module 1:** in `gemini_client.py`, `call_gemini()` retries up to 3 times using exponential backoff, with waits of 1 second and then 2 seconds. if all attempts fail, it raises a `GeminiAPIError`, and `handler.py` shows a friendly apology instead of crashing.
 
-4. in module 4, i worked on the claim decision logic. basically, i implemented three rules using python: checking the meal limit based on the employee's grade, making sure the claim is within 30 days, and detecting duplicate claims. i also made sure that if anything is unclear or exceeds the allowed limit, it goes for manager review instead of getting automatically approved. the main idea was to keep the financial decisions in code and not let gemini decide whether a claim should be approved.
+5. **Module 1:** only the user's `message_text` and `system_instruction` are sent to gemini. the api key stays in the `.env` file and is never pushed to github. the employee id is also taken from system metadata, not from the user's message.
 
-5.
-6.
-7.
-8.
+6. **Module 2:** i used embeddings and cosine similarity in chromadb to find the top 5 closest handbook rules by meaning. i also used a python set to check whether the rule ids mentioned in the answer actually came from the search results.  
+   **Module 4:** in `claim_rules.py`, i used a set of `(vendor, date)` pairs from earlier claims, so duplicate detection is just one lookup. i also used a rule-card dictionary for the grade-based meal limits of 1500, 2000 and 2500, along with the 30-day deadline. this was verified by all 11 tests in `test_module4.py`.  
+   **Module 5:** i used an hmac-sha256 signature with constant-time comparison to detect tampered links. there's also one guarded database update that checks whether the claim is still waiting, so only the first click wins.
+
+7. **Module 1:** `call_gemini()` tracks the time taken for the full call and reads the actual token counts from the response for LangSmith.  
+   **Module 2:** one meal limit question used around 800 total tokens and took 3.95 seconds.  
+   **Module 6:** the 14 evaluation cases used 16 ai calls, around 16k input tokens and 1.5k output tokens. the cost was about $0.009 per run, with a median latency of 3.73 seconds per case.
+
+8. **Module 1:** the ui, server, `handler.py` and `test_module1.py` were given. i implemented `call_gemini()` in `gemini_client.py` using the G.U.I.D.E. workflow, and all 6 unit tests passed.  
+   **Module 2:** `build_index.py`, `handbook_search.py` and the tests were given with three empty functions. i implemented `split_into_rules()`, `search()` and `found_rule_ids()` using the G.U.I.D.E. workflow. all 6 unit tests and all 8 checks in `check.py` passed.
